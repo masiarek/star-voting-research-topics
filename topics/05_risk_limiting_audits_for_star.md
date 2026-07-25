@@ -1,0 +1,68 @@
+# From One Line in SHANGRLA to a Practical Audit: Sound and Complete Assertion Sets and Workload Analysis for Risk-Limiting Audits of STAR Voting
+
+**Status:** Proposed 2026-07-24 — novelty-checked; no published or preprint work deriving a STAR assertion set, proving completeness, or measuring STAR audit workload was found (search covered arXiv, Semantic Scholar-indexed venues, E-Vote-ID and FC Voting workshop proceedings 2020–2026, the SHANGRLA codebase, and Stark's publications index).
+
+**Target venues:** E-Vote-ID; Voting workshop at Financial Cryptography; USENIX JETS-lineage election-technology venues.
+
+**Supporting library:** [masiarek/star-voting-library](https://github.com/masiarek/star-voting-library) — validated real-ballot testbeds in runnable YAML, test-locked Equal Support runoff semantics, rank-to-score conversion tooling, and a self-validating regression harness.
+
+## Abstract
+
+Risk-limiting audits (RLAs) are the accepted statistical standard for checking reported election outcomes against paper ballots, yet STAR Voting's audit literature currently consists of an applicability claim in Stark's SHANGRLA paper and an informal advocacy how-to. This paper proposes to complete for STAR what RAIRE and the San Francisco pilot completed for IRV: a provably sound and complete SHANGRLA assertion set certifying both that the correct two candidates entered the automatic runoff (score-difference assorters against every non-finalist) and that the reported winner beat the runner-up pairwise, with Equal Support ballots handled correctly in the assorter. The theory program derives the assorters, proves outcome-correctness when all assertion means exceed 1/2, and characterizes degeneracy at finalist near-ties — including a direct test of Stark's unproven claim that SHANGRLA is sharp for STAR, which the adversarial novelty check found is questionable under winner-only outcome correctness (the wrong runner-up can enter the runoff while the reported winner still legitimately wins). The empirical program simulates ballot-polling and ballot-comparison audits over a curated corpus, generated spatial and impartial-culture electorates, and real ballots — Burlington 2009's 8,980 ballots and the Alaska 2022 CVR reductions under disclosed rank-to-score models — reporting expected workload curves against RAIRE on the same profiles and identifying whether the scoring-round or runoff margin binds in practice. As STAR sees real adoption, jurisdictions will need exactly this analysis, and nobody has written it. The paper ships with machine-checkable YAML testbeds and a regression-tested audit simulator so every reported number is re-runnable.
+
+## Research question
+
+What is a provably sound and complete SHANGRLA assertion set for a STAR contest, and what does auditing STAR cost in practice? Specifically:
+
+1. **Assertion set.** What set of assertions certifies a STAR outcome — normalized score-difference assorters establishing that both reported finalists beat every non-finalist in the scoring round, plus a pairwise assorter establishing that the reported winner beat the runner-up in the runoff, with Equal Support ballots handled correctly — and is that set provably sound (all assertion means above 1/2 implies the reported outcome is correct)?
+2. **Completeness and degeneracy.** How does the assertion set behave at finalist-selection near-ties, including interaction with the official tie-break ladder — and is Stark's published-but-unproven claim that SHANGRLA is sharp (necessary and sufficient) for STAR actually correct under winner-only outcome correctness?
+3. **Workload.** What expected sample sizes does auditing STAR incur relative to IRV (RAIRE) and plurality on realistic ballot distributions, as a function of whether the binding margin sits in the scoring round or the runoff?
+
+## Methodology
+
+1. Fix the exact social choice function to be audited: 0–5 integer scores, top two by score sum, majority runoff with Equal Support abstentions, and the published tie-break ladder — matching the reference engine's test-locked semantics so the assorter and the tabulator agree on every edge case.
+2. Derive the assorters: normalized score-difference assorters for finalist selection (building on SHANGRLA §2.5's weighted-additive assorter), and a pairwise runoff assorter in which Equal Support ballots contribute 1/2.
+3. Prove soundness — reported outcome correct if all assertion means exceed 1/2 — and settle the completeness/sharpness question, characterizing the wrong-runner-up degeneracy in which the reported winner still legitimately wins; this either qualifies or corrects Stark's §4.2 sharpness claim.
+4. Characterize degeneracy at finalist-selection near-ties, including interaction with the official tie-break ladder.
+5. Build a ballot-polling and ballot-comparison audit simulator, regression-tested against the library's `expected_winners` harness so the simulator's own tabulation is continuously verified.
+6. Run the empirics: the library's curated corpus, generated spatial and impartial-culture electorates, and real ballots (Burlington 2009; the Alaska 2022 CVR reductions under disclosed rank-to-score conversion models), reporting expected workload curves against RAIRE on the same profiles and identifying which margin binds in practice.
+7. Package the assertion definitions, witness profiles, and simulator as a public reproducibility artifact (machine-checkable YAML throughout), with a sketched pilot protocol a jurisdiction could adopt.
+
+## Literature gap and closest prior work
+
+Stark (2020), "Sets of Half-Average Nulls Generate Risk-Limiting Audits: SHANGRLA," Financial Cryptography Workshops / Voting'20, LNCS 12063 (arXiv:1911.10035), is the anchor and the gap. Verified against the full text: STAR-Voting appears in the abstract's list of covered methods, in the title of §2.5 ("Borda count, STAR-Voting, and other weighted additive voting schemes" — which derives the pairwise score-difference assorter, the exact building block a finalist-selection assertion needs), and in a §4.2 claim that SHANGRLA is "sharp" (conditions necessary and sufficient) for STAR — asserted without any derivation, assertion set, or proof. No assertion set for STAR's two-round structure, no completeness proof, no treatment of Equal Support semantics or finalist near-ties, no sample-size analysis, and no pilot exist anywhere in the literature, and the SHANGRLA codebase contains no STAR implementation.
+
+The IRV analogue shows what "done" looks like: Blom, Stuckey & Teague's RAIRE (2019) plus the San Francisco pilot completed exactly this program — assertion derivation, tooling, workload analysis, real-election pilot — for IRV, and the subsequent IRV workload literature (RAIRE, AWAIRE, Dirichlet-tree ballot polling) is the proposal's comparison baseline. None of that line touches cardinal or two-round-cardinal methods.
+
+Secondary near-misses only mention STAR in passing: Stark's ALPHA (arXiv:2201.02707) lists STAR applicability without machinery, and Ek, Blom, Stark, Stuckey, Teague & Vukcevic, "Doing More With Less: Mismatch-Based RLAs," Voting'25 (arXiv:2503.16104), lists STAR among methods covered by existing comparison approaches, again with no STAR-specific machinery. The only STAR-specific auditing material anywhere is starvoting.org/risk-limiting-audit — an informal, advocacy-side procedural how-to using conservative plurality-style calculators, with no assorters, no proofs, and no sample sizes.
+
+Differentiation, per the adversarial verdict: nobody has written down the full STAR assertion set, proved soundness and completeness, analyzed degeneracy at finalist near-ties or the tie-break ladder, computed expected sample sizes versus RAIRE and plurality, run the audit on real ballots, or piloted it — the entire RAIRE-for-IRV program remains undone for STAR. The empirical workload program has no precedent at all. And the completeness question has real teeth: Stark's §4.2 sharpness claim is unproven, and under winner-only outcome correctness the natural assertion set appears sufficient but not necessary, so the degeneracy analysis would qualify or correct a published claim rather than merely elaborate it — a citable hook.
+
+## Cautions and framing corrections
+
+The adversarial verdict flagged two honesty adjustments to the framing, neither of which defeats the gap:
+
+1. **The gap is slightly smaller than "one line, no assertion derivation."** SHANGRLA §2.5 already derives the normalized score-difference assorter for weighted-additive comparisons (directly reusable for finalist selection), and the runoff assorter with Equal Support ballots at 1/2 is structurally the paper's standard plurality assorter with neutral ballots at 1/2. The assorter building blocks are published; the unpublished contribution is their assembly into a provably sound and complete set for STAR's two-round structure, plus everything empirical. The paper's framing should say so.
+2. **Treat the sharpness question as a feature, not a footnote.** Stark's §4.2 asserts sharpness for STAR without proof, yet under winner-only outcome correctness the natural assertion set is sufficient but not necessary (the wrong runner-up can enter the runoff while the reported winner still legitimately wins). Framing the degeneracy analysis as qualifying or correcting that published claim strengthens the paper.
+
+No scooping caution was raised for this topic.
+
+## Supporting assets in star-voting-library
+
+All paths verified against the library checkout on 2026-07-24.
+
+- [`burlington_2009/`](https://github.com/masiarek/star-voting-library/tree/master/method_comparisons/burlington_2009) — the actual 8,980 Burlington 2009 ballots (PrefLib dataset 00005) as runnable YAML ([`burlington_2009_irv.yaml`](https://github.com/masiarek/star-voting-library/blob/master/method_comparisons/burlington_2009/cases/burlington_2009_irv.yaml)); the engine reproduces the certified IRV result within ±1, making it a validated real-ballot audit testbed.
+- [`bv2213_k3fmwv_alaska_2022.yaml`](https://github.com/masiarek/star-voting-library/blob/master/method_comparisons/alaska_2022/cases/bv2213_k3fmwv_alaska_2022.yaml) — Alaska 2022 special election, a faithful reduction of the official CVR preference profile (all 9 ballot types preserved), reproducing Clelland's published STAR/Approval counterfactuals.
+- [`bv2214_m3hb6y_alaska_2022_general.yaml`](https://github.com/masiarek/star-voting-library/blob/master/method_comparisons/alaska_2022_general/cases/bv2214_m3hb6y_alaska_2022_general.yaml) — the matched Alaska 2022 general-election control case (same three candidates, no Condorcet failure).
+- [`starvote_larry_hastings.py`](https://github.com/masiarek/star-voting-library/blob/master/STARVote_LH_tabulation_engine/starvote_larry_hastings.py) — the reference engine whose Equal Support / decided-voters runoff accounting (`show_runoff_percent`) is precisely the semantics the pairwise assorter must encode; the wording and the reconciliation funnel are locked by [`test_runoff_percent.py`](https://github.com/masiarek/star-voting-library/blob/master/STARVote_LH_tabulation_engine/tests/test_runoff_percent.py).
+- [`convert_ranks_to_scores.py`](https://github.com/masiarek/star-voting-library/blob/master/STARVote_LH_tabulation_engine/tools_adam/convert_ranks_to_scores.py) — the disclosed rank-to-score conversion step for auditing STAR counterfactuals built from ranked CVRs.
+- [`CATALOG.md`](https://github.com/masiarek/star-voting-library/blob/master/00_start_here/YAML_test_case_index/CATALOG.md) with [`elections.csv`](https://github.com/masiarek/star-voting-library/blob/master/00_start_here/YAML_test_case_index/elections.csv) and [`races.csv`](https://github.com/masiarek/star-voting-library/blob/master/00_start_here/YAML_test_case_index/races.csv) — faceted, machine-readable fact tables over 342 elections / 483 races (counts verified), the base for stratifying the audit corpus by margin structure.
+- [`test_single_winner_positive.py`](https://github.com/masiarek/star-voting-library/blob/master/STARVote_LH_tabulation_engine/tests/test_single_winner_positive.py) — the `expected_winners` regression harness that will also regression-test the audit simulator's tabulation, with a mutation-style vacuity guard in [`test_harness_selfcheck.py`](https://github.com/masiarek/star-voting-library/blob/master/STARVote_LH_tabulation_engine/tests/test_harness_selfcheck.py).
+
+## Execution sketch
+
+- **Solo-feasible.** The theory is contained assorter algebra plus one completeness argument — no SAT tooling — and the empirics are simulation engineering; no raw CVR wrangling is required because the real-ballot testbeds are already in runnable YAML form.
+- **First milestone:** the written-down full assertion set with a soundness proof, plus a small constructed profile that settles the sharpness question against Stark §4.2 (the wrong-runner-up degeneracy). That is a self-contained, citable core before any workload run.
+- **What the library de-risks:** the reference Equal Support semantics are locked by tests, the Burlington and Alaska testbeds are validated against certified and published results, the conversion step is scripted, and the `expected_winners` harness turns the audit simulator's own correctness into continuously tested code.
+- **One external dependency:** the head-to-head workload comparison requires running the public RAIRE/SHANGRLA tooling on the same profiles.
+- **Venue fit and timing:** E-Vote-ID and the FC Voting workshop published exactly this template for IRV (SHANGRLA itself, RAIRE, and the pilot), and policy demand grows with each STAR adoption — jurisdictions will need this paper to exist.

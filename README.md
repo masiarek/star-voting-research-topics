@@ -1,0 +1,34 @@
+# star-voting-research-topics — five publishable research topics on STAR, Bloc STAR, and STAR-PR
+
+Five vetted research-paper topics for peer-reviewed scientific literature (social choice, computational social choice, election technology), each grounded in the reproducible [star-voting-library](https://github.com/masiarek/star-voting-library) as its supporting artifact. Produced 2026-07-24; every topic passed an adversarial novelty check against the published and preprint literature — no prior work answers any of the five as of that date.
+
+## The slate
+
+| # | Topic | Lens | Target venues | Novelty |
+|---|-------|------|---------------|---------|
+| 1 | [Would STAR Voting Have Changed the Outcome? Identified-set re-tabulation of 180+ U.S. RCV elections](topics/01_would_star_have_changed_the_outcome.md) | Empirical (real ballots) | Social Choice and Welfare; Electoral Studies; Public Choice | Open — closest: Clelland (2023), one election only |
+| 2 | [Does Allocated Score Deliver Justified Representation? An axiom map for STAR-PR, SSS, RRV, with Bloc STAR as the majoritarian boundary](topics/02_starpr_justified_representation.md) | Axiomatic (multi-winner) | Social Choice and Welfare; ACM EC / AAAI-IJCAI; Mathematical Social Sciences | Open — zero peer-reviewed treatment of any of these rules |
+| 3 | [Minimal Instances of Voting Paradoxes for STAR Voting: computer-aided bounds for a cardinal runoff rule](topics/03_minimal_paradox_instances.md) | Axiomatic (SAT/ILP) | Mathematical Social Sciences; Social Choice and Welfare; IJCAI / AAMAS | Open — the Brandt minimal-instance program has never touched a cardinal rule |
+| 4 | [Coalition Manipulability of STAR Voting: inserting score-then-runoff rules into the Green-Armytage–Tideman–Cosman ranking](topics/04_coalition_manipulability_gtc.md) | Simulation / strategy | Social Choice and Welfare; Mathematical Social Sciences; Public Choice | Open — verified against all 58 papers citing GTC 2016 |
+| 5 | [From One Line in SHANGRLA to a Practical Audit: risk-limiting audits for STAR](topics/05_risk_limiting_audits_for_star.md) | Election verification | E-Vote-ID; FC Voting workshop; election-tech venues | Open — Stark (2020) names STAR auditable but derives nothing |
+
+Every topic page is a mini-prospectus: abstract, research question, methodology, related-work section with the closest prior work found, the adversarial verifier's cautions, verified links to the supporting library assets, and an execution sketch.
+
+## How this slate was produced
+
+A 12-agent workflow (2026-07-24, ~933k tokens, 209 tool calls) over the star-voting-library checkout:
+
+1. **Scout** — inventoried the library's research-grade assets (engines, cross-check harnesses, real-ballot conversions, frozen BetterVoting exports, paradox registries). Result: [artifacts/scout_assets.md](artifacts/scout_assets.md).
+2. **Five ideation agents** — one per disciplinary lens (axiomatic theory, real-ballot empirics, simulation/strategy, multi-winner proportionality, implementation/verification), each proposing 2–4 topics with an honest statement of the literature gap.
+3. **Judge** — deduplicated and merged 15+ candidates into the five strongest, balancing lenses and requiring at least one topic centrally about Bloc STAR / STAR-PR.
+4. **Five adversarial novelty checkers** — one per selected topic, each searching arXiv / Google Scholar / Semantic Scholar for prior work with instructions to refute novelty, not confirm it. All five topics survived; their framing corrections are preserved on each topic page.
+
+The raw structured output of the whole run (slate + verdicts + scout inventory) is in [artifacts/workflow_result.json](artifacts/workflow_result.json); the exact orchestration scripts are [artifacts/ideation_workflow.js](artifacts/ideation_workflow.js) and [artifacts/drafting_workflow.js](artifacts/drafting_workflow.js).
+
+## Relationship to star-voting-library
+
+[star-voting-library](https://github.com/masiarek/star-voting-library) (public site: [masiarek.github.io/star-voting-library](https://masiarek.github.io/star-voting-library/)) is the reproducibility engine behind all five topics: the Larry Hastings STAR engine fork, the pref_voting and abcvoting cross-check harnesses, the BetterVoting differential-test pipeline with frozen API exports, the PrefLib/Burlington/Alaska real-ballot conversions, and the paradox-tagged YAML case registry. Each paper would ship the relevant slice of the library as its machine-checkable artifact.
+
+## Status
+
+Private working repo — topic selection and prioritization happen here; nothing in this repo is published advice or a commitment. Verdicts reflect the literature as of 2026-07-24 (topic 1 in particular has active scooping risk — see its cautions section).
