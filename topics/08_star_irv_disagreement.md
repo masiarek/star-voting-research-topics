@@ -1,0 +1,90 @@
+# When Do STAR and Instant Runoff Disagree? The Effects of Candidate Count and Equal Scores
+
+**Status** · Exploratory prospectus, December 20, 2026. The pilot guided the questions. Novelty review, preregistration, independent replication and peer review remain open.
+
+**Possible venues** · Social Choice and Welfare or Constitutional Political Economy, depending on the contribution after the literature review.
+
+**Supporting projects** · [Election Search](https://github.com/masiarek/election-search/tree/60582fc463e0666bdf95e16c98676fa2aec22aec) and the [STAR Voting Library](https://masiarek.github.io/star-voting-library/).
+
+## Abstract
+
+How often would the same voters elect different candidates under STAR and [instant runoff voting (RCV-IRV)](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html)? We propose separating three effects. More candidates change the field. A six-level ballot compresses preferences. A rule for completing tied scores can introduce an ordering the voter never expressed. We would compare the two methods on matched simulated electorates, measure the share of trials with two decided winners and repeat the comparison under different treatments of ties. A pilot illustrates the importance of reporting the denominator. With 17 voters and distinct scores, disagreement rose between three and six candidates among jointly decided trials, while the fraction of all simulated elections with an observed disagreement fell.
+
+## Research questions
+
+1. At fixed voter count and under a stated voter model, how does the probability of different winners change as candidates enter the field?
+2. How much of the change comes from turning equal scores into strict ranks? Does a fixed candidate order favor earlier columns?
+3. How sensitive are both results to unresolved elimination ties, score-round ties and final ties?
+
+## What the exploratory data already show
+
+[Archived counts](https://github.com/masiarek/election-search/blob/60582fc463e0666bdf95e16c98676fa2aec22aec/reference/benchmarks.json) · seed 42 · 17 voters · 10,000 trials per row. Each voter draws distinct integer scores uniformly without replacement from zero through five. RCV-IRV uses the resulting strict order.
+
+| Candidates | Both decided | Different winners | Different / both decided | Different / all trials | At least one unresolved |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 8,881 | 593 | 6.68% | 5.93% | 1,119 |
+| 4 | 6,428 | 805 | 12.52% | 8.05% | 3,572 |
+| 5 | 3,790 | 755 | 19.92% | 7.55% | 6,210 |
+| 6 | 1,698 | 442 | 26.03% | 4.42% | 8,302 |
+
+**The most important figure should show both denominators.** In the six-candidate row we know 442 disagreements and 1,256 agreements. Without additional assumptions, settling the remaining 8,302 trials could place overall disagreement anywhere within the conservative bounds 4.42% to 87.44%. These bounds allow outcomes that some tie rules might rule out. Enumerating possible winners can narrow them. A narrow sampling interval around 26.03% cannot correct selection into the decided subset.
+
+**A separate equal-score experiment** holds the same raw scores fixed. With three candidates and 17 voters, RCV-IRV changed winners in 2,775 out of 8,191 elections decided under both completion rules (33.88%). Only the left-to-right version resolved 961, only the seeded version resolved 695, and neither resolved 153. STAR kept the same result throughout. This comparison is between two constructions of the ranked ballot. The denominator does not require a STAR winner. A single sampled ordering per ballot is a limited sensitivity check.
+
+## Methodology for a new study
+
+### Keep preferences fixed
+
+Generate a voter-by-candidate utility matrix, with higher numbers meaning greater satisfaction. Randomly order ten candidates independently of their utilities. Compare nested fields of three through ten candidates by retaining the first k columns. Keep the same voters, the same remaining utility entries and fixed score cutoffs. Generate a new independent matrix for each replicate. Record voter count, model parameters, random seed and candidate entry order.
+
+Run uniform independent utilities and one- and two-dimensional spatial models, including clustered voters. Document how candidate locations are generated and how distances become scores. Include 17 voters for continuity and larger odd and even electorates to test how ties affect results. Predefine the grid and compute the replication count from a target Monte Carlo error before inspecting new outcomes.
+
+### Separate what voters know from what the analyst assumes
+
+- **Primary comparison** · STAR receives discretized 0–5 scores. RCV-IRV receives the strict order of the same underlying utilities. Resolve exact latent ties by a documented, independent rule. This represents access to finer distinctions on the ranked ballot.
+- **Same recorded information** · Keep the star ballot unchanged. For RCV-IRV order tied candidates either by the original column order or by an independent seeded permutation within each voter’s tied group. Include ties at zero. Reuse the random priority of a surviving candidate when the field changes.
+- **Order sensitivity** · Repeat the tie completion with multiple seeds and independently relabel columns while preserving voter preferences. Undo the relabeling before comparing winners. Report how often the winner changes and how often the first column wins. Treat the electorate as the unit of replication.
+- **Distinct-score control** · Use the pilot design only through six candidates. With six distinct scores, each voter must use every level. From seven onward a repeated integer score is unavoidable. A repeated score can reflect indifference or compression. Keep those assumptions distinct.
+
+These are explicit models of ballot formation. A simulation that sorts a star ballot cannot recover how a voter would have filled out a separate ranked ballot.
+
+### Publish what happens in ties
+
+Specify the STAR finalist and runoff rules and the RCV-IRV stopping and elimination rules in advance. First stop at any unresolved tabulation tie. Publish counts of both decided and equal, both decided and different, STAR alone decided, RCV-IRV alone decided, and neither decided. Never count an unresolved outcome as an agreement.
+
+For a separate sensitivity analysis, complete ties by a precommitted random priority independent of the ranking-completion order. Compare common and independent priorities for the two methods. On small fields branch over valid elimination choices and potential finalists. Report guaranteed disagreement when winner sets are disjoint, and possible disagreement if any permitted pair differs. State whether any shared priority restricts the reachable pairs.
+
+### Estimate uncertainty and check the implementation
+
+Report different / both decided, both decided / all and different / all with counts beside them. Use Wilson intervals within independent cells. Estimate differences across matched conditions with a paired bootstrap over whole electorates, keeping all nested fields and completion draws together. Preselect the primary contrast. Label other comparisons exploratory. Quantify model sensitivity separately.
+
+Recount a stratified sample of agreements, disagreements and ties independently. Include equal top scores, all-equal ballots, nondecisive tied ranks and tied eliminations. Test candidate relabeling on tie-free examples and verify that rank completion never changes STAR. Archive source revisions, exact commands, synthetic ballots, exclusions and expected outputs.
+
+## Closest prior work and literature gap to check
+
+- [Wolk, Quinn & Ogren (2023)](https://link.springer.com/article/10.1007/s10602-022-09389-3) analyze simulated satisfaction and strategic incentives. Two methods can choose different winners while producing the same mean satisfaction. Our primary outcome is identity of the paired winners. [The publisher’s correction](https://link.springer.com/article/10.1007/s10602-023-09426-9) explains the change to open access.
+- [Tideman, Choosing among the Variety of proposed Voting Reforms](https://link.springer.com/article/10.1007/s10602-022-09377-7) supplies a broader comparison of reform goals. [Richie, Seitz-Brown & Kaufman, The case for Instant Runoff Voting](https://link.springer.com/article/10.1007/s10602-022-09379-5) gives the case for instant runoff from its advocates’ perspective.
+
+Before claiming novelty, search for rule agreement, election consistency, winner divergence, indifference classes, ballot coarsening, tie completion and score-runoff simulations. Include papers using the name “score then automatic runoff.” Record candidate ranges, ballot conversions, joint denominators and tie policy. If an existing study answers the question, frame this as a replication with a matched sensitivity analysis.
+
+## Cautions and framing corrections
+
+Disagreement alone gives no direction of merit. For a secondary analysis report how often each method elects the candidate preferred to every rival head-to-head, when such a candidate exists, and how much utility the winner loses relative to the highest total. Show cycles and missing benchmarks. Schulze agreement is a comparison with another voting rule. It cannot independently validate which winner is best.
+
+## Supporting assets and execution sketch
+
+- [Change candidate count](https://masiarek.github.io/election-search/candidate-count.html#chart) · [seven through ten](https://masiarek.github.io/election-search/above-six.html#chart) · [winner benchmarks](https://masiarek.github.io/election-search/best.html).
+- [Read the pilot implementation](https://github.com/masiarek/election-search/blob/60582fc463e0666bdf95e16c98676fa2aec22aec/examples/benchmarks.rs) · [distinguish the model families](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html#two-families-of-model).
+- [Try a small disagreement](https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=181#tabulation). A selected example illustrates a mechanism. Use the complete experiment for frequency claims.
+
+Reproduce the pilot at the pinned revision, compare parsed JSON, then preregister a separate confirmatory run with fresh seeds.
+
+```sh
+git clone https://github.com/masiarek/election-search.git election-search-pilot
+cd election-search-pilot
+git checkout --detach 60582fc463e0666bdf95e16c98676fa2aec22aec
+cargo run --locked --release --example benchmarks > replay.json
+python3 -c 'import json, pathlib as pl, sys
+read = lambda name: json.loads(pl.Path(name).read_text())
+sys.exit(read("replay.json") != read("reference/benchmarks.json"))'
+```
