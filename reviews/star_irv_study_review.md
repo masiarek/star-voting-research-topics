@@ -1,6 +1,6 @@
 # Review of the STAR-IRV-Study pilot
 
-Written December 22, 2026. The pilot is a separate Rust simulation with an interactive page, `Explore.html`, covering 2 to 20 candidates, 17 or 101 voters and four voter models. It is not published here yet. This review was written with an AI assistant and is not peer review.
+Written December 22, 2026. [The pilot](https://github.com/masiarek/star-irv-study) is a separate Rust simulation with an [interactive report](https://masiarek.github.io/star-irv-study/Explore.html), covering 2 to 20 candidates, 17 or 101 voters and four voter models. This review was written with an AI assistant and is not peer review.
 
 ## Verdict
 
@@ -8,7 +8,7 @@ Written December 22, 2026. The pilot is a separate Rust simulation with an inter
 
 ## What was checked
 
-- All 31 file checksums match, and the page matches its data files. The two-candidate control calculation passes. The full regeneration script was not run.
+- All 31 original file checksums match, and the page matches its data files. The two-candidate control calculation passes. A full regeneration on the same computer reproduced every table and the page. A second machine has not repeated it.
 - 32 settings were recounted with separately written code and fresh random draws, 1,500 elections each. Most were within about 2 points.
 - The largest gap was 4.3 points: overlapping groups, 101 voters, 20 candidates, 81.3% in the pilot. A second recount with 6,000 elections gave 78.5% ± 1.0. The pilot’s own margin is about ± 2.4, so this is at the edge of chance.
 

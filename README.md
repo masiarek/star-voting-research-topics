@@ -8,7 +8,7 @@ Research-paper topics at different stages of review for peer-reviewed scientific
 
 The repository is under the [MIT licence](LICENSE). Its one condition is keeping the copyright notice in copies, and for the material in this repository that condition is waived. The linked projects keep their own licences.
 
-**New here?** Read [How to publish on STAR Voting without an institution](HOW_TO_APPROACH.md) for the order of work, the questions a referee will ask and the journal’s requirements. The [pilot review](reviews/star_irv_study_review.md) covers a simulation behind topic 8.
+**New here?** Read [How to publish on STAR Voting without an institution](HOW_TO_APPROACH.md) for the order of work, the questions a referee will ask and the journal’s requirements. The [pilot review](reviews/star_irv_study_review.md) covers [a simulation behind topic 8](https://github.com/masiarek/star-irv-study).
 
 ## How the topics were checked
 
