@@ -54,7 +54,7 @@ The [Library version](https://github.com/masiarek/star-voting-library/tree/6909c
 
 The [follow-up program and data](https://github.com/masiarek/star-voting-library/tree/1fced4d47cbef7f463fa3b774a6ead6beb884b68/06_Other/simulations/winner_agreement) use new random draws. The [published tables](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html) examine different scoring scales, ranking rules and electorate sizes. The [theory notes](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/theory.html) state the assumptions for each proposition.
 
-Three Rust tests passed, including the comparison with the STAR tabulator on 40,000 small elections. The Python recount matched four rules on 2,400 elections. The quick run reproduced all 88 rows for 17 voters. The full run checks all 412 rows. From a fresh directory, use the commands below. The full run may take several minutes.
+Three Rust tests passed, including the comparison with the STAR tabulator on 40,000 small elections. The Python recount matched four rules on 2,400 elections. The quick run reproduced all 88 rows for 17 voters. The full run regenerated all 412 rows and every row matched the saved table. From a fresh directory, use the commands below. The full run may take several minutes.
 
 ```sh
 git clone https://github.com/masiarek/star-voting-library.git robustness-library
