@@ -1,6 +1,16 @@
 # star-voting-research-topics — publishable research topics on STAR, Bloc STAR, and STAR-PR
 
-Research-paper topics at different stages of review for peer-reviewed scientific literature (social choice, computational social choice, election technology), each grounded in the reproducible [star-voting-library](https://github.com/masiarek/star-voting-library) as its supporting artifact.
+Research-paper topics at different stages of review for peer-reviewed scientific literature (social choice, computational social choice, election technology), each with code and worked examples in the [star-voting-library](https://github.com/masiarek/star-voting-library).
+
+## Take any of these
+
+**Everything here is free to use.** Pick a topic, run the study and publish it under your own name. You do not need to ask, credit anyone or mention the library. If you do publish something, great.
+
+The repository is under the [MIT licence](LICENSE). Its one condition is keeping the copyright notice in copies, and for the material in this repository that condition is waived. The linked projects keep their own licences.
+
+**New here?** Read [How to publish on STAR Voting without an institution](HOW_TO_APPROACH.md) for the order of work, the questions a referee will ask and the journal’s requirements. The [pilot review](reviews/star_irv_study_review.md) covers a simulation behind topic 8.
+
+## How the topics were checked
 
 **Topics 1–5** were produced together on 2026-07-24; each passed an adversarial novelty check against the published and preprint literature — no prior work answers any of the five as of that date. **Topic 6** was added on 2026-07-25 from a different route (it fell out of writing the library's distortion teaching page) and initially carried only a preliminary check; on **2026-07-26 it passed the same five-agent adversarial protocol** (five independent refuters + deep verification of the one wording-level challenge, which was rejected on a full read). The check's outputs — three new near-miss citations and a sharpened claim wording — are folded into its Literature gap and Cautions sections. **Topic 7** was added on 2026-08-20 by the same route as topic 6 — it fell out of writing the library's [Counting under encryption](https://github.com/masiarek/star-voting-library/blob/master/07_Concepts/topics/homomorphic_tallying.md) page — and **carries only a preliminary check**: a single manual literature pass, not the five-agent protocol. That pass already cost it a claim (Haines, Pattinson & Tiwari homomorphically tally a pairwise matrix for Schulze, Coq-verified, VSTTE 2019), which is the best available evidence that its gap statement will narrow again under the full protocol. Do not read the slate's badge onto it.
 
@@ -40,8 +50,8 @@ The raw structured output of the whole run (slate + verdicts + scout inventory) 
 
 ## Relationship to star-voting-library
 
-[star-voting-library](https://github.com/masiarek/star-voting-library) (public site: [masiarek.github.io/star-voting-library](https://masiarek.github.io/star-voting-library/)) is the reproducibility engine behind every topic on the slate: the Larry Hastings STAR engine fork, the pref_voting and abcvoting cross-check harnesses, the BetterVoting differential-test pipeline with frozen API exports, the PrefLib/Burlington/Alaska real-ballot conversions, and the paradox-tagged YAML case registry. Each paper would ship the relevant slice of the library as its machine-checkable artifact.
+[star-voting-library](https://github.com/masiarek/star-voting-library) (public site: [masiarek.github.io/star-voting-library](https://masiarek.github.io/star-voting-library/)) is the reproducibility engine behind every topic on the slate: the Larry Hastings STAR engine fork, the pref_voting and abcvoting cross-check harnesses, the BetterVoting differential-test pipeline with frozen API exports, the PrefLib/Burlington/Alaska real-ballot conversions, and the paradox-tagged YAML case registry. A paper can ship the relevant slice of the library as its machine-checkable artifact, or use other tools.
 
 ## Status
 
-Private working repo — topic selection and prioritization happen here; nothing in this repo is published advice or a commitment. Verdicts reflect the literature as of 2026-07-24 for topics 1–5 (topic 1 in particular has active scooping risk — see its cautions section), 2026-07-26 for topic 6 (five-agent protocol passed), and 2026-08-20 for topic 7 (**preliminary check only** — one manual pass, protocol not run).
+Public working notes. Topics are proposals, and nothing here has been peer reviewed. Several pages were drafted with AI assistants, so check every claim and citation before relying on it. Verdicts reflect the literature as of 2026-07-24 for topics 1–5 (others are actively working near topic 1, see its cautions section), 2026-07-26 for topic 6 (five-agent protocol passed), and 2026-08-20 for topic 7 (**preliminary check only** — one manual pass, protocol not run).

@@ -101,6 +101,7 @@ Disagreement alone gives no direction of merit. For a secondary analysis report 
 
 ## Supporting assets and execution sketch
 
+- [How to approach the journal](../HOW_TO_APPROACH.md) · [review of the STAR-IRV-Study pilot](../reviews/star_irv_study_review.md).
 - [Change candidate count](https://masiarek.github.io/election-search/candidate-count.html#chart) · [seven through ten](https://masiarek.github.io/election-search/above-six.html#chart) · [winner benchmarks](https://masiarek.github.io/election-search/best.html).
 - [Read the pilot implementation](https://github.com/masiarek/election-search/blob/60582fc463e0666bdf95e16c98676fa2aec22aec/examples/benchmarks.rs) · [distinguish the model families](https://masiarek.github.io/star-voting-library/07_Concepts/topics/election_simulation_models.html#two-families-of-model).
 - [Try a small disagreement](https://masiarek.github.io/election-search/star-irv.html?candidates=3&voters=5&trial=181#tabulation). A selected example illustrates a mechanism. Use the complete experiment for frequency claims.
