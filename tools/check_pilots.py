@@ -5,12 +5,16 @@ import io
 import json
 import subprocess
 from collections import defaultdict
+from pathlib import Path
 
 BENCH = "election-search/60582fc463e0666bdf95e16c98676fa2aec22aec/reference"
 TIES = "election-search/ca5aa61542980b53f729a3d09c0cac9564232627/reference"
 STUDY = "star-irv-study/1402c771bc6454dbf3186ea948fb3b775a87dce7/data"
 LIBRARY = ("star-voting-library/6909ceb52f6f5106b1488b48fa17d9a18efbedcf/"
            "06_Other/simulations/winner_agreement/data")
+ROBUST = ("star-voting-library/1fced4d47cbef7f463fa3b774a6ead6beb884b68/"
+          "06_Other/simulations/winner_agreement/data/robustness.csv")
+TOPIC = Path(__file__).resolve().parents[1] / "topics/08_star_irv_disagreement.md"
 
 
 def fetch(path):
@@ -37,6 +41,7 @@ def check_election_search():
     base = cells(BENCH + "/benchmarks.json")
     settled = cells(TIES + "/tie_rules.json")
     check(sum(len(c["models"]) for c in base.values()), 196, "benchmark grid")
+    report = TOPIC.read_text(encoding="utf-8").splitlines()
     series = defaultdict(dict)
     check(set(settled) == set(base), True, "matching voter counts and field sizes")
     for (voters, k), cell in settled.items():
@@ -56,6 +61,9 @@ def check_election_search():
     for k, both, different in [(3, 8881, 593), (4, 6428, 805), (5, 3790, 755), (6, 1698, 442)]:
         row = base[17, k]["models"]["strict-stars"]
         check((row["both"], row["different"]), (both, different), (17, k))
+        line = (f"| {k} | {both:,} | {different:,} | {different/both:.2%} | "
+                f"{different/10000:.2%} | {10000-both:,} |")
+        check(line in report, True, line)
         print(f"{k} candidates: {different}/{both} = {different/both:.2%}, "
               f"{different}/10000 = {different/10000:.2%} observed")
     check(base[17, 3]["sensitivity"],
@@ -98,6 +106,34 @@ def check_paired_study():
           f"{gains} agreements gained and {losses} lost.")
 
 
+def check_robustness():
+    rows = list(csv.DictReader(io.StringIO(fetch(ROBUST))))
+    data = {(r["model"], int(r["voters"]), int(r["k"]), int(r["top_mark"]),
+             int(r["stretched"])): r for r in rows}
+    check((len(rows), len(data)), (412, 412), "robustness grid")
+    check(int(data["overlap", 101, 20, 5, 0]["star_vs_irv"]), 7740, "follow-up")
+    report = TOPIC.read_text(encoding="utf-8").splitlines()
+    names = {"groups": "Tighter groups", "overlap": "Overlapping groups",
+             "line": "Voters on one line", "independent": "Independent utilities"}
+    for model, name in names.items():
+        coarse, fine = (data[model, 101, 7, top, 0] for top in (5, 100))
+        rates, flips = [], []
+        for row in (coarse, fine):
+            n = int(row["elections"])
+            check(n, 10000, name)
+            rates.append(int(row["star_vs_irv"]) / n)
+            # Each election contributes 32 × 31 ordered pairs of distinct shuffles.
+            flips.append(1 - int(row["shuffle_pairs_same"]) / (n * 32 * 31))
+        preferred = int(coarse["star_winner_preferred"])
+        different = int(coarse["star_vs_irv"])
+        line = (f"| {name} | {rates[0]:.2%} → {rates[1]:.2%} | "
+                f"{flips[0]:.1%} → {flips[1]:.1%} | "
+                f"{preferred:,} / {different:,} ({preferred/different:.1%}) |")
+        check(line in report, True, line)
+    print("Robustness study: all four model rows in the seven-candidate table match.")
+
+
 if __name__ == "__main__":
     check_election_search()
     check_paired_study()
+    check_robustness()

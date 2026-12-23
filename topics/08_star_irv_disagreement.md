@@ -2,7 +2,7 @@
 
 [All topics](../README.md#the-slate) · [Related questions](#related-questions)
 
-**Status** · Exploratory prospectus, December 20, 2026. The pilot guided the questions. Novelty review, preregistration, independent replication and peer review remain open.
+**Status** · Exploratory proposal, December 20, 2026, updated December 23. [What is still missing for submission?](#is-it-ready-for-social-choice-and-welfare) See the [current study](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/index.html), [robustness checks](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html) and [three propositions](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/theory.html).
 
 **Possible venues** · Social Choice and Welfare or Constitutional Political Economy, depending on the contribution after the literature review.
 
@@ -64,6 +64,25 @@ The [paired study](../reviews/star_irv_study_review.md) draws preferences first.
 
 The [earlier draft](https://github.com/masiarek/star-voting-research-topics/blob/9919160115b376b0d06485aa1ec362e081477f39/topics/08_star_irv_disagreement.md) also mentioned fresh `pref_voting` draws and a scale experiment. They need archived code and outputs before use as evidence.
 
+<a id="third-pilot-december-23-2026-robustness-checks"></a>
+
+### Third pilot, December 23, 2026 · Robustness checks
+
+A [second simulator](https://github.com/masiarek/star-voting-library/blob/1fced4d47cbef7f463fa3b774a6ead6beb884b68/06_Other/simulations/winner_agreement/src/bin/robustness.rs) uses a different seed. Its [results](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html) let us vary the number of score levels while holding the underlying preferences fixed. For seven candidates and 101 voters, each setting has 10,000 elections. The finer scale is an experimental variant of STAR. Standard STAR uses 0–5 stars.
+
+| Voter model | Different STAR and RCV-IRV winners, 0–5 → 0–100 | Two shuffled rankings elect different winners, 0–5 → 0–100 | Majority prefers the STAR winner when the methods disagree, 0–5 |
+| --- | ---: | ---: | ---: |
+| Tighter groups | 49.48% → 49.60% | 35.2% → 6.2% | 3,993 / 4,948 (80.7%) |
+| Overlapping groups | 50.91% → 49.07% | 46.8% → 9.5% | 4,308 / 5,091 (84.6%) |
+| Voters on one line | 59.65% → 58.28% | 46.2% → 7.9% | 5,240 / 5,965 (87.8%) |
+| Independent utilities | 42.50% → 35.07% | 48.1% → 13.6% | 1,723 / 4,250 (40.5%) |
+
+- **Finer scores.** In the three spatial models, sensitivity to shuffling drops substantially while method disagreement changes by less than two percentage points. Independent utilities show a larger change. The last column compares the two winners using the simulated voters’ original preferences, conditional on disagreement.
+- **Equal ranks.** In the tighter and overlapping group models, Approval-IRV disagrees with STAR 17.05% and 14.06% of the time on 0–5 scores. At 0–100 the corresponding rates are 48.14% and 47.62%. Treat this as a test of a different elimination rule.
+- **More voters.** With seven candidates and 0–5 scores, moving from 17 to 10,001 voters changes method disagreement by less than seven percentage points in each model. The spatial models’ shuffle disagreement falls to 7.5–18.3%. The largest electorate uses 1,000 trials per model, so estimates are less precise.
+
+**Candidate thesis.** In the spatial simulations, finer scores make rankings easier to reconstruct while substantial winner disagreement persists. Test this on fresh profiles before generalizing. See the [reproduction notes](../VERIFICATION.md#robustness-study) for the data and checks.
+
 ## Methodology for a new study
 
 ### Keep preferences fixed
@@ -99,6 +118,7 @@ Recount a stratified sample of agreements, disagreements and ties independently.
 
 ## Closest prior work and literature gap to check
 
+- [Calia and Sivek, *Disagreement of Counting Methods in Simulated Ranked Preference Elections*](https://sites.temple.edu/sivek/files/2023/10/Election_Simulation_Survey.pdf) is a close precedent. It compares six methods across voter models, candidate counts and electorates, including Range on a 0–99 scale. Its Range results do not include STAR’s automatic runoff. A field-size study should address their findings and explain what comparing equal scores adds.
 - [Wolk, Quinn & Ogren (2023)](https://link.springer.com/article/10.1007/s10602-022-09389-3) analyze simulated satisfaction and strategic incentives. Two methods can choose different winners while producing the same mean satisfaction. Our primary outcome is identity of the paired winners. [The publisher’s correction](https://link.springer.com/article/10.1007/s10602-023-09426-9) explains the change to open access.
 - [Delemazure & Peters (2024), Generalizing Instant Runoff Voting to Allow Indifferences](https://arxiv.org/abs/2404.11407) is the closest work on equal ranks. They define and compare Approval-IRV and Split-IRV. **Any claim about equal scores has to start here.** STAR is not part of their comparison as far as our keyword search of the paper shows.
 - **Possible and necessary winners** (Konczak & Lang 2005, [Xia & Conitzer, JAIR](https://jair.org/index.php/jair/article/download/10705/25579/19926)) is the standard language for “who could win under some completion.” With a fixed STAR winner, disagreement is guaranteed if no permitted ranked completion elects that candidate. Record the branching rules and size limits of any exhaustive search.
@@ -107,6 +127,20 @@ Recount a stratified sample of agreements, disagreements and ties independently.
 - [Tideman, Choosing among the Variety of proposed Voting Reforms](https://link.springer.com/article/10.1007/s10602-022-09377-7) supplies a broader comparison of reform goals. [Richie, Seitz-Brown & Kaufman, The case for Instant Runoff Voting](https://link.springer.com/article/10.1007/s10602-022-09379-5) gives the case for instant runoff from its advocates’ perspective.
 
 Before claiming novelty, search for rule agreement, election consistency, winner divergence, indifference classes, ballot coarsening, tie completion and score-runoff simulations. Include papers using the name “score then automatic runoff.” Record candidate ranges, ballot conversions, joint denominators and tie policy. If an existing study answers the question, frame this as a replication with a matched sensitivity analysis.
+
+## Is it ready for Social Choice and Welfare?
+
+**Further work is needed.** Start with the closest literature, check the feasibility of an empirical comparison, then decide whether a theoretical or applied paper best fits the contribution.
+
+| Question | Current evidence and next step |
+| --- | --- |
+| Do the results survive other assumptions? | The follow-up varies scale, stretching, electorate size and equal ranks. Test incomplete rankings and keep strategic behavior separate. |
+| Do implementations agree? | The study uses a second Rust simulator, a Python recount and a pinned STAR tabulator. Check the [scope of those tests](../VERIFICATION.md#robustness-study). An independent research team could still find shared assumptions. |
+| What can be proved? | [Three propositions](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/theory.html) explain some patterns. Investigate the large-electorate limit with three candidates on a line. Establish the result’s originality before relying on it as the main contribution. |
+| Is there evidence from actual participants? | [Voter Autrement 2017](https://zenodo.org/records/1199545) reports 37,739 online participants and includes scoring and instant runoff methods. First check whether the study design permits a within-person comparison on the same candidates. The participant count alone cannot answer that. |
+| What is new? | Extend the literature search above and document the differences from Calia and Sivek. |
+| Is there a confirmatory run? | The existing results are exploratory. Publish a protocol and retain fresh seeds for confirmation. |
+| Who takes responsibility? | AI assistants helped produce text and code. Human authors must be able to explain, verify and take responsibility for the analysis and disclose assistance under the chosen journal’s policy. |
 
 ## Cautions and framing corrections
 

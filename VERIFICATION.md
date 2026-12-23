@@ -4,13 +4,13 @@
 
 ## Check the published numbers
 
-From this repository, run the following with Python 3.9 or later, `curl` and an internet connection. The [checker](tools/check_pilots.py) reads five public synthetic summary files from fixed GitHub revisions. It neither installs packages nor runs the simulations.
+From this repository, run the following with Python 3.9 or later, `curl` and an internet connection. The [checker](tools/check_pilots.py) reads six public synthetic summary files from fixed GitHub revisions. It neither installs packages nor runs the simulations.
 
 ```sh
 python3 tools/check_pilots.py
 ```
 
-It checks the four denominator rows in topic 8, compares all 140 settings shared by the two Election Search runs, counts adjacent increases and checks selected paired results. It also counts changed finalists, winners and agreements from the Library’s tiebreak table. A mismatch stops the script. To regenerate the simulations, use the steps below in a fresh directory.
+It checks the four denominator rows in topic 8, compares all 140 settings shared by the two Election Search runs, counts adjacent increases and checks selected paired results. It also counts changed finalists, winners and agreements from the Library’s tiebreak table. It checks the two main tables in topic 8 against their source counts. A mismatch stops the script. To regenerate the simulations, use the steps below in a fresh directory.
 
 ## Election Search
 
@@ -49,6 +49,24 @@ cd ..
 ```
 
 The [Library version](https://github.com/masiarek/star-voting-library/tree/6909ceb52f6f5106b1488b48fa17d9a18efbedcf/06_Other/simulations/winner_agreement) contains the same ten study tables, checked locally after decompressing the map, plus a [tiebreak comparison](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/methods.html#when-the-star-tiebreak-changes-the-winner). The quick script recounts this extra table. The original study’s commands do not generate it. Follow the [Library reproduction instructions](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/methods.html) to regenerate that comparison.
+
+## Robustness study
+
+The [follow-up program and data](https://github.com/masiarek/star-voting-library/tree/1fced4d47cbef7f463fa3b774a6ead6beb884b68/06_Other/simulations/winner_agreement) use new random draws. The [published tables](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html) examine different scoring scales, ranking rules and electorate sizes. The [theory notes](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/theory.html) state the assumptions for each proposition.
+
+Three Rust tests passed, including the comparison with the STAR tabulator on 40,000 small elections. The Python recount matched four rules on 2,400 elections. The quick run reproduced all 88 rows for 17 voters. The full run checks all 412 rows. From a fresh directory, use the commands below. The full run may take several minutes.
+
+```sh
+git clone https://github.com/masiarek/star-voting-library.git robustness-library
+cd robustness-library
+git checkout --detach 1fced4d47cbef7f463fa3b774a6ead6beb884b68
+cd 06_Other/simulations/winner_agreement
+cargo test --locked --release --bin robustness
+python3 robustness.py --quick
+python3 robustness.py
+```
+
+When comparing two shuffles, each election supplies 32 × 31 ordered pairs of distinct draws. For the majority comparison, divide only by the number of elections with different winners. The [seven-candidate table](topics/08_star_irv_disagreement.md#third-pilot-december-23-2026--robustness-checks) shows both quantities.
 
 ## Bloc STAR
 

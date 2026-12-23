@@ -25,6 +25,8 @@ The [Social Choice and Welfare submission guidelines](https://link.springer.com/
 
 **How often does changing the order within equal star scores change the ranked winner while leaving STAR unchanged?** Compare the same voters and candidates before and after shuffling. Report the fraction of individual winners that switch alongside the net change in agreement. The [seven-candidate example](reviews/star_irv_study_review.md#three-checks-to-try) shows why the answers can be very different.
 
+The [follow-up](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html) gives an important limit to this explanation. With seven candidates on a shared map, moving from 0–5 to 0–100 points makes the order of tied candidates less consequential. The two methods still disagree at nearly the same rate. [Approval-IRV behaves differently](topics/08_star_irv_disagreement.md#third-pilot-december-23-2026--robustness-checks) because it can count equal rankings directly.
+
 ### From pilot to paper
 
 1. **Reproduce an existing table.** Start with the [published counts](VERIFICATION.md#check-the-published-numbers). Save a small synthetic election and recount it by hand. The [example below](#tools) takes nine ballots.
@@ -39,6 +41,8 @@ The [Social Choice and Welfare submission guidelines](https://link.springer.com/
 | --- | --- |
 | Why these voters? | Explain the [four models](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/index.html#voters-and-candidates). Use clustered voters for a substantive example and independent draws as a control. |
 | What does 98.4% in the literature measure? | [Calia and colleagues, section 2.3](https://sites.temple.edu/sivek/files/2023/10/DocRanPrefElections.pdf#page=4) compare RCV-IRV with the candidate who beats every rival head to head, conditioning on such a candidate existing. Their table has no STAR column. |
+| How do voters use the scale? | [Stretching scores](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html#let-voters-use-the-whole-scale) lowered disagreement by about four to six percentage points for three candidates in three of four models. With seven candidates the changes were smaller. |
+| What can you prove? | Examine the [three propositions](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/theory.html). State their assumptions, check prior work and identify which questions still need a proof. |
 | Who breaks a tie? | Distinguish equal scores on one ballot, a tie in total stars for a finalist spot, and a tie for elimination. Document the [two STAR implementations](reviews/star_irv_study_review.md#when-the-star-implementation-matters). |
 | Which elections enter the denominator? | Show jointly decided trials, observed disagreements and all simulated trials. Show the effect of settling the remaining ties [separately](topics/08_star_irv_disagreement.md#second-pilot). |
 | Can you infer private preferences from a score? | Define which preferences the simulator knows and what each ballot records. A tied score does not reveal the voter’s strict order. |
