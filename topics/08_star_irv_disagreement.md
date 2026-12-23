@@ -31,6 +31,16 @@ How often would the same voters elect different candidates under STAR and [insta
 
 **A separate equal-score experiment** holds the same raw scores fixed. With three candidates and 17 voters, RCV-IRV changed winners in 2,775 out of 8,191 elections decided under both completion rules (33.88%). Only the left-to-right version resolved 961, only the seeded version resolved 695, and neither resolved 153. STAR kept the same result throughout. This comparison is between two constructions of the ranked ballot. The denominator does not require a STAR winner. A single sampled ordering per ballot is a limited sensitivity check.
 
+### Second pilot, December 22, 2026: every tie settled
+
+Same trials, with ties settled by one drawn order of the candidates per trial, shared by both methods. [Code](https://github.com/masiarek/election-search/blob/main/examples/tie_rules.rs) · [counts](https://github.com/masiarek/election-search/blob/main/reference/tie_rules.json) · [page](https://masiarek.github.io/election-search/candidate-count.html#what-if-every-tie-is-settled).
+
+1. **The fall at small voter counts comes from dropping trials.** Five voters, six candidates, distinct stars: 0.4% among 2,108 jointly decided trials, 24.6% of all 10,000. With ties settled the rate rises at all 119 steps between field sizes, over seven voter counts and three ballot models.
+2. **The completion rule drives much of the equal-score result.** 101 voters, independent scores, three candidates: 22.5% with a drawn ranking, 8.9% with Approval-IRV, 9.5% with Split-IRV. At ten candidates: 48.2%, 30.4% and 33.4%.
+3. **Six candidates with distinct stars is a special case.** Every ballot uses 0 to 5 once, so star totals are Borda scores and STAR is a Borda count with a top-two runoff. The distinct-score control therefore changes its score information as the field grows from three to six. A clean test of field size needs a model that does not.
+
+**Candidate thesis for the paper.** Disagreement between a score-runoff rule and instant runoff has three parts: a real difference on the same preferences, an ordering the analyst added to equal scores, and selection from discarding ties. The first grows with the field. The other two can hide or inflate it.
+
 ## Methodology for a new study
 
 ### Keep preferences fixed
@@ -63,6 +73,10 @@ Recount a stratified sample of agreements, disagreements and ties independently.
 ## Closest prior work and literature gap to check
 
 - [Wolk, Quinn & Ogren (2023)](https://link.springer.com/article/10.1007/s10602-022-09389-3) analyze simulated satisfaction and strategic incentives. Two methods can choose different winners while producing the same mean satisfaction. Our primary outcome is identity of the paired winners. [The publisher’s correction](https://link.springer.com/article/10.1007/s10602-023-09426-9) explains the change to open access.
+- [Delemazure & Peters (2024), Generalizing Instant Runoff Voting to Allow Indifferences](https://arxiv.org/abs/2404.11407) is the closest work on equal ranks. They define and compare Approval-IRV and Split-IRV. **Any claim about equal scores has to start here.** STAR is not part of their comparison as far as our keyword search of the paper shows.
+- **Possible and necessary winners** (Konczak & Lang 2005; [Xia & Conitzer, JAIR](https://jair.org/index.php/jair/article/download/10705/25579/19926)) is the standard language for “who could win under some completion.” A disagreement is robust when the STAR winner is not a possible instant-runoff winner. The possible-winner problem for STV is NP-complete in general, so say how large an exact check can go.
+- [Calia, Conigliari, McGuire & Sivek (2023)](https://sites.temple.edu/sivek/files/2023/10/DocRanPrefElections.pdf) measure disagreement between ranked methods on real ballots. In their single-seat political elections instant runoff agreed with the Condorcet winner 98.4% of the time. Simulated rates here are far higher, and the paper must explain why.
+- [Clelland (2023)](https://arxiv.org/abs/2303.00108) recounts the 2022 Alaska special election under Approval and STAR with stated assumptions about scores.
 - [Tideman, Choosing among the Variety of proposed Voting Reforms](https://link.springer.com/article/10.1007/s10602-022-09377-7) supplies a broader comparison of reform goals. [Richie, Seitz-Brown & Kaufman, The case for Instant Runoff Voting](https://link.springer.com/article/10.1007/s10602-022-09379-5) gives the case for instant runoff from its advocates’ perspective.
 
 Before claiming novelty, search for rule agreement, election consistency, winner divergence, indifference classes, ballot coarsening, tie completion and score-runoff simulations. Include papers using the name “score then automatic runoff.” Record candidate ranges, ballot conversions, joint denominators and tie policy. If an existing study answers the question, frame this as a replication with a matched sensitivity analysis.
@@ -70,6 +84,17 @@ Before claiming novelty, search for rule agreement, election consistency, winner
 ## Cautions and framing corrections
 
 Disagreement alone gives no direction of merit. For a secondary analysis report how often each method elects the candidate preferred to every rival head-to-head, when such a candidate exists, and how much utility the winner loses relative to the highest total. Show cycles and missing benchmarks. Schulze agreement is a comparison with another voting rule. It cannot independently validate which winner is best.
+
+**Expect the referee to ask** why anyone would trust uniform random voters. Lead with a spatial or data-calibrated model and keep uniform scores as a stress test.
+
+**Interests and tools to declare.** Volunteer work for STAR Voting projects is a non-financial interest. The journal also asks authors to document use of a large language model in the Methods section, beyond copy editing.
+
+## Submission notes · Social Choice and Welfare, read December 22, 2026
+
+- Unaffiliated authors are provided for in the [guidelines](https://link.springer.com/journal/355/submission-guidelines): city and country are used in place of an institution. No sponsor or mentor is mentioned.
+- Abstract 150 to 250 words, LaTeX preferred and Word accepted, data availability statement and competing-interest statement required. No length limit is stated in the part we read.
+- Median time to first decision is 16 days, which suggests many papers are declined without review.
+- Open collections: [Social Choice Engineering](https://link.springer.com/collections/gddhheaiji) (editor Jérôme Lang) and [Participatory Budgeting and Multi-Winner Elections](https://link.springer.com/collections/agiaahecgf) (editor Piotr Skowron).
 
 ## Supporting assets and execution sketch
 

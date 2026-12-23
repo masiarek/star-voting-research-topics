@@ -16,10 +16,14 @@ Research-paper topics at different stages of review for peer-reviewed scientific
 | 6 | [What Is the Metric Distortion of STAR Voting? Worst-case welfare bounds for a deployed score-then-runoff rule](topics/06_metric_distortion_of_star.md) | Theory (worst-case welfare) | AAAI / IJCAI / AAMAS; AIJ; Social Choice and Welfare | Open — **passed the five-agent adversarial protocol 2026-07-26**; closest: Abramowitz-Anshelevich-Zhu (2019) preference strengths, Ebadian et al. (2023) approval-with-runoff (read in full, reproduced as a runnable library companion; its Ω(m) unit-sum lower bound imports to STAR outright), threshold approvals 1+√2 (AAAI 2024), preference intensities (arXiv:2601.02095), and the Mandal et al. communication-distortion line (wording-level challenge, rejected on verification) |
 | 7 | [Counting STAR Under Encryption: verifiable homomorphic tallying for a score-then-runoff rule](topics/07_homomorphic_tallying_of_star.md) | Applied cryptography / election verification | E-Vote-ID; FC VOTING workshop; ESORICS / EuroS&P / CCS; JETS | **Preliminary only — has NOT run the five-agent protocol.** One manual pass (2026-08-20); closest: Haines-Pattinson-Tiwari (VSTTE 2019) homomorphic Schulze via an encrypted pairwise matrix, Coq-verified — conceded, and it narrows the claim to the score-ballot consistency proof; Ordinos / Cortier-Gaudry-Yang / Kryvos cover tally-hiding for ranked and graded ballots but no score-then-runoff rule |
 | 8 | [When Do STAR and Instant Runoff Disagree? The Effects of Candidate Count and Equal Scores](topics/08_star_irv_disagreement.md) | Paired simulation, ballot conversion and unresolved outcomes | Social Choice and Welfare / Constitutional Political Economy | Exploratory, novelty review pending |
+| 9 | [Bloc STAR Picks from N + 1 Names: a structure theorem and monotonicity](topics/09_bloc_star_shortlist.md) | Axiomatic (multi-winner), short note | Social Choice and Welfare, multi-winner collection | Proved, novelty unconfirmed (one short search) |
 
 Every topic page is a mini-prospectus: abstract, research question, methodology, related-work section with the closest prior work found, cautions and framing corrections, verified links to the supporting library assets, and an execution sketch.
 
 **Topic 8** is a preliminary proposal. A local rerun matched the pilot JSON across all 196 settings. Independent replication and the novelty review remain open.
+A second pilot on December 22, 2026 settled every tie and added Approval-IRV and Split-IRV.
+
+**Topic 9** came out of the library’s open question about Bloc STAR monotonicity.
 
 ## How this slate was produced
 
