@@ -35,3 +35,7 @@ Written December 22, 2026. [The pilot](https://github.com/masiarek/star-irv-stud
 - The same voters are used for every field size, so changes are measured within an election.
 - Ties on a ballot and ties in the count are kept apart.
 - Clear charts, winner maps and honest “exploratory” labels.
+
+## Follow-up, December 23, 2026
+
+The study now lives in the STAR Voting Library as [When do STAR and RCV-IRV agree?](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/index.html). Points 1, 2 and 5 are covered by the [robustness checks](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html), point 3 by [What can be proved](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/theory.html), point 4 by the study guide, and point 6 is fixed. The new runs use 10,000 elections per setting at 101 voters. At the setting with the largest gap they give 77.4%, against 81.3% in the pilot, which is consistent with a chance high in the pilot.

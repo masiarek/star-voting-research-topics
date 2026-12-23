@@ -1,6 +1,6 @@
 # When Do STAR and Instant Runoff Disagree? The Effects of Candidate Count and Equal Scores
 
-**Status** · Exploratory prospectus, December 20, 2026. The pilot guided the questions. Novelty review, preregistration, independent replication and peer review remain open.
+**Status** · Exploratory prospectus, December 20, 2026, updated December 23. **Not ready to submit.** See [what is still missing](#is-it-ready-for-social-choice-and-welfare). The [current study](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/index.html) is in the STAR Voting Library, with [robustness checks](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html) and [three short proofs](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/theory.html).
 
 **Possible venues** · Social Choice and Welfare or Constitutional Political Economy, depending on the contribution after the literature review.
 
@@ -42,7 +42,16 @@ Same trials, with ties settled by one drawn order of the candidates per trial, s
 4. **A second code base agrees.** With [pref_voting](https://pref-voting.readthedocs.io/en/stable/) 1.18.1, fresh random ballots, 101 voters and three candidates, about 3,900 elections gave 9.0% for Approval-IRV and 9.6% for Split-IRV, against 8.9% and 9.5% above. Its `star` function returns **both** finalists when the runoff ties, which happened in 5.6% of those elections. Apply STAR's own tiebreak (higher total, then more fives) before comparing. Breaking those ties by lot instead gives 11.4% and 12.0%.
 5. **The way voters use the scale matters in small fields.** The separate [STAR-IRV-Study pilot](https://github.com/masiarek/star-irv-study) rounds utilities on a fixed scale, so in its two group models no six-candidate ballot uses both 0 and 5. A recount of its design with 1,500 elections per model and 101 voters compared that with voters who stretch their scores from 0 to 5. Three candidates: tighter groups 16.3% to 11.3%, overlapping groups 14.3% to 10.2%, independent 23.3% to 15.7%, line 21.8% to 22.3%. From six candidates up the change was at most 3.4 points. Report both treatments.
 
-**Candidate thesis for the paper.** Disagreement between a score-runoff rule and instant runoff has three parts: a real difference on the same preferences, an ordering the analyst added to equal scores, and selection from discarding ties. The first grows with the field. The other two can hide or inflate it.
+### Third pilot, December 23, 2026: robustness checks
+
+A second program with its own seed, 10,000 elections per setting at 101 voters. [Tables and limits](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html). With seven candidates:
+
+1. **Removing equal scores does not remove the disagreement.** In the three models where voters share a map, going from 0–5 to 0–100 points cuts the chance that two random completions elect different people from 35–47% to 6–10%. STAR and RCV-IRV still disagree at the same rate, within two points.
+2. **Equal scores matter when the count can use them.** On 0–5 ballots Approval-IRV disagrees with STAR in 14–17% of elections in the two group models, against about 50% for RCV-IRV. On 0–100 ballots Approval-IRV is back near 48%.
+3. **More voters do not remove it.** From 17 to 10,001 voters the disagreement rate moves by at most 7 points and falls in none of the four models by more than one. In the shared-map models two random completions elect different people less and less often, down to 7–18%.
+4. **The direction depends on the model.** When the winners differ, the majority prefers STAR’s winner in 81–88% of the shared-map disagreements and in 40.5% with independent preferences.
+
+**Candidate thesis for the paper.** A measured disagreement rate can mix a real difference on the same preferences, an order the analyst added to equal scores, and selection from discarded ties. In models with shared positions the first dominates as the field grows, and a finer ballot does not remove it. Equal scores bring instant runoff close to STAR only under a rule that can count them. RCV-IRV as used in elections cannot, and Approval-IRV exists in research rather than in public elections, so present it as a diagnostic.
 
 ## Methodology for a new study
 
@@ -79,6 +88,7 @@ Recount a stratified sample of agreements, disagreements and ties independently.
 - [Delemazure & Peters (2024), Generalizing Instant Runoff Voting to Allow Indifferences](https://arxiv.org/abs/2404.11407) is the closest work on equal ranks. They define and compare Approval-IRV and Split-IRV. **Any claim about equal scores has to start here.** STAR is not part of their comparison as far as our keyword search of the paper shows.
 - **Possible and necessary winners** (Konczak & Lang 2005; [Xia & Conitzer, JAIR](https://jair.org/index.php/jair/article/download/10705/25579/19926)) is the standard language for “who could win under some completion.” A disagreement is robust when the STAR winner is not a possible instant-runoff winner. The possible-winner problem for STV is NP-complete in general, so say how large an exact check can go.
 - [Calia, Conigliari, McGuire & Sivek (2023)](https://sites.temple.edu/sivek/files/2023/10/DocRanPrefElections.pdf) measure disagreement between ranked methods on real ballots. In their single-seat political elections instant runoff agreed with the Condorcet winner 98.4% of the time. Simulated rates here are far higher, and the paper must explain why.
+- [Calia & Sivek (2023), Disagreement of Counting Methods in Simulated Ranked Preference Elections](https://sites.temple.edu/sivek/files/2023/10/Election_Simulation_Survey.pdf) is **the closest simulation study found so far.** It compares six methods over several voter models and notes how agreement moves with the number of candidates and voters. STAR is not included and Range voting with 0–99 points is. A paper on field size alone would look like an extension of theirs, so the equal-score results have to carry the novelty.
 - [Clelland (2023)](https://arxiv.org/abs/2303.00108) recounts the 2022 Alaska special election under Approval and STAR with stated assumptions about scores.
 - [Tideman, Choosing among the Variety of proposed Voting Reforms](https://link.springer.com/article/10.1007/s10602-022-09377-7) supplies a broader comparison of reform goals. [Richie, Seitz-Brown & Kaufman, The case for Instant Runoff Voting](https://link.springer.com/article/10.1007/s10602-022-09379-5) gives the case for instant runoff from its advocates’ perspective.
 
@@ -91,6 +101,22 @@ Disagreement alone gives no direction of merit. For a secondary analysis report 
 **Expect the referee to ask** why anyone would trust uniform random voters. Lead with a spatial or data-calibrated model and keep uniform scores as a stress test.
 
 **Interests and tools to declare.** Volunteer work for STAR Voting projects is a non-financial interest. The journal also asks authors to document use of a large language model in the Methods section, beyond copy editing.
+
+## Is it ready for Social Choice and Welfare?
+
+**Anyone may submit, and this version would probably be declined.** The journal emphasizes theory, and “more candidates, more disagreement” is what a referee expects.
+
+| A referee would look for | Where it stands |
+| --- | --- |
+| Rates that survive other assumptions | Done for scale, stretching, electorate size and equal ranks. Strategic voting and incomplete rankings are not covered. |
+| A second implementation | Done. Two Rust programs, a Python recount and the STAR tabulator agree. |
+| A theorem as the main result | **Missing.** The three propositions are short and may be known. The large-electorate disagreement rate for three candidates on a line is a good target. |
+| Ballots from real people | **Missing.** [Voter Autrement 2017](https://zenodo.org/records/1199545) tested scoring rules and instant runoff online with 37,739 participants. Check first that the same person’s scores and ranking can be linked. |
+| Proof that the question is new | **Missing.** Finish the literature search below. |
+| A preregistered confirmatory run | **Missing.** All results so far are exploratory. |
+| A human author who can defend each line | **Missing.** AI tools wrote much of the code and text. The author has to understand, rewrite and check it, and the journal asks for the use to be documented. |
+
+Next in order: the literature search, the real ballots, then the theorem. If the theorem does not come, consider a simulation or applied journal instead.
 
 ## Submission notes · Social Choice and Welfare, read December 22, 2026
 

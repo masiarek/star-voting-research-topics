@@ -34,6 +34,8 @@ The real hurdle is a quick rejection. The [journal](https://link.springer.com/jo
 2. **An order the analyst invented** for candidates with equal stars. With 101 voters, random scores and three candidates, the rate is 22.5% with an invented order and 8.9% when instant runoff accepts equal ranks as approvals. More than half came from the invented order.
 3. **Selection** from throwing out tied elections. With 5 voters and six candidates, the rate is 0.4% among the elections that survive and 24.6% among all of them.
 
+**What the later checks changed.** With voters who share a map and seven candidates, a 0–100 scale leaves few equal scores, and the methods still disagree about as often. There the first part dominates. Approval-IRV comes close to STAR only on a coarse ballot, because it can count equal scores. It is a rule from research, not one used in public elections as far as we know. See [the robustness checks](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html).
+
 Parts 2 and 3 can hide or inflate part 1. The paper then says how to measure disagreement properly, which is useful to people who do not care about STAR. The numbers are in [What if every tie is settled?](https://masiarek.github.io/election-search/candidate-count.html#what-if-every-tie-is-settled)
 
 ## Questions a referee will ask
@@ -43,9 +45,9 @@ Parts 2 and 3 can hide or inflate part 1. The paper then says how to measure dis
 | Why random voters? | Lead with voters on a map or models fitted to real data. Keep uniform random scores as a stress test. |
 | Why are your rates so much higher than in real elections? | [Calia and co-authors](https://sites.temple.edu/sivek/files/2023/10/DocRanPrefElections.pdf) found instant runoff matched the Condorcet winner in 98.4% of real single-seat political elections. Explain the gap before the referee finds it. |
 | How do you settle ties? | Report both denominators and at least two tie rules. Settling by lot is an assumption too. |
-| How do voters turn feelings into stars? | Compare a fixed scale with voters who stretch their scores from 0 to 5. In small fields it matters, see the [pilot review](reviews/star_irv_study_review.md). |
+| How do voters turn feelings into stars? | [Tested](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/robustness.html#let-voters-use-the-whole-scale). With three candidates stretching ballots from 0 to 5 lowers disagreement by 4 to 6 points in three of four models. With seven it changes little. |
 | What is new after Delemazure and Peters? | They [generalize instant runoff to equal ranks](https://arxiv.org/abs/2404.11407). The new part would be the comparison with a score rule and the split into three parts. |
-| What can you prove? | State the propositions first and let the simulations show their size. Example: with independent, identically distributed preferences, shuffling equal scores cannot change the expected agreement rate. |
+| What can you prove? | State the propositions first and let the simulations show their size. [Three short proofs](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/theory.html) exist. None is strong enough to be the main result yet. |
 | So which method is better? | Disagreement does not answer that. Say so early. |
 
 ## Staying focused on STAR
