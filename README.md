@@ -1,57 +1,57 @@
-# star-voting-research-topics — publishable research topics on STAR, Bloc STAR, and STAR-PR
+# STAR Voting research topics
 
-Research-paper topics at different stages of review for peer-reviewed scientific literature (social choice, computational social choice, election technology), each with code and worked examples in the [star-voting-library](https://github.com/masiarek/star-voting-library).
+Nine questions for a first paper, a replication or a collaboration. Start with the [publication guide](HOW_TO_APPROACH.md), [explore the paired elections](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/explore.html) or [check the numbers](VERIFICATION.md). These are **working proposals**. Literature searches can miss prior work, and none of these notes has been peer reviewed.
 
-## Take any of these
-
-**Everything here is free to use.** Pick a topic, run the study and publish it under your own name. You do not need to ask, credit anyone or mention the library. If you do publish something, great.
-
-The repository is under the [MIT licence](LICENSE). Its one condition is keeping the copyright notice in copies, and for the material in this repository that condition is waived. The linked projects keep their own licences.
-
-**New here?** Read [How to publish on STAR Voting without an institution](HOW_TO_APPROACH.md) for the order of work, the questions a referee will ask and the journal’s requirements. The [pilot review](reviews/star_irv_study_review.md) covers [a simulation behind topic 8](https://github.com/masiarek/star-irv-study).
-
-## How the topics were checked
-
-**Topics 1–5** were produced together on 2026-07-24; each passed an adversarial novelty check against the published and preprint literature — no prior work answers any of the five as of that date. **Topic 6** was added on 2026-07-25 from a different route (it fell out of writing the library's distortion teaching page) and initially carried only a preliminary check; on **2026-07-26 it passed the same five-agent adversarial protocol** (five independent refuters + deep verification of the one wording-level challenge, which was rejected on a full read). The check's outputs — three new near-miss citations and a sharpened claim wording — are folded into its Literature gap and Cautions sections. **Topic 7** was added on 2026-08-20 by the same route as topic 6 — it fell out of writing the library's [Counting under encryption](https://github.com/masiarek/star-voting-library/blob/master/07_Concepts/topics/homomorphic_tallying.md) page — and **carries only a preliminary check**: a single manual literature pass, not the five-agent protocol. That pass already cost it a claim (Haines, Pattinson & Tiwari homomorphically tally a pairwise matrix for Schulze, Coq-verified, VSTTE 2019), which is the best available evidence that its gap statement will narrow again under the full protocol. Do not read the slate's badge onto it.
+In [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html) (Score Then Automatic Runoff), voters give candidates 0 to 5 stars. The two highest totals advance. Each ballot counts for the finalist it scored higher. **Equal Support** means the ballot gave both finalists the same score and adds a runoff vote to neither. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) is the instant runoff form of ranked choice voting. It eliminates a last-place candidate and transfers ballots to their next remaining choice until there is a winner.
 
 ## The slate
 
-| # | Topic | Lens | Target venues | Novelty |
-|---|-------|------|---------------|---------|
-| 1 | [Would STAR Voting Have Changed the Outcome? Identified-set re-tabulation of 180+ U.S. RCV elections](topics/01_would_star_have_changed_the_outcome.md) | Empirical (real ballots) | Social Choice and Welfare; Electoral Studies; Public Choice | Open — closest: Clelland (2023), one election only |
-| 2 | [Does Allocated Score Deliver Justified Representation? An axiom map for STAR-PR, SSS, RRV, with Bloc STAR as the majoritarian boundary](topics/02_starpr_justified_representation.md) | Axiomatic (multi-winner) | Social Choice and Welfare; ACM EC / AAAI-IJCAI; Mathematical Social Sciences | Open — zero peer-reviewed treatment of any of these rules |
-| 3 | [Minimal Instances of Voting Paradoxes for STAR Voting: computer-aided bounds for a cardinal runoff rule](topics/03_minimal_paradox_instances.md) | Axiomatic (SAT/ILP) | Mathematical Social Sciences; Social Choice and Welfare; IJCAI / AAMAS | Open — the Brandt minimal-instance program has never touched a cardinal rule |
-| 4 | [Coalition Manipulability of STAR Voting: inserting score-then-runoff rules into the Green-Armytage–Tideman–Cosman ranking](topics/04_coalition_manipulability_gtc.md) | Simulation / strategy | Social Choice and Welfare; Mathematical Social Sciences; Public Choice | Open — verified against all 58 papers citing GTC 2016 |
-| 5 | [From One Line in SHANGRLA to a Practical Audit: risk-limiting audits for STAR](topics/05_risk_limiting_audits_for_star.md) | Election verification | E-Vote-ID; FC Voting workshop; election-tech venues | Open — Stark (2020) names STAR auditable but derives nothing |
-| 6 | [What Is the Metric Distortion of STAR Voting? Worst-case welfare bounds for a deployed score-then-runoff rule](topics/06_metric_distortion_of_star.md) | Theory (worst-case welfare) | AAAI / IJCAI / AAMAS; AIJ; Social Choice and Welfare | Open — **passed the five-agent adversarial protocol 2026-07-26**; closest: Abramowitz-Anshelevich-Zhu (2019) preference strengths, Ebadian et al. (2023) approval-with-runoff (read in full, reproduced as a runnable library companion; its Ω(m) unit-sum lower bound imports to STAR outright), threshold approvals 1+√2 (AAAI 2024), preference intensities (arXiv:2601.02095), and the Mandal et al. communication-distortion line (wording-level challenge, rejected on verification) |
-| 7 | [Counting STAR Under Encryption: verifiable homomorphic tallying for a score-then-runoff rule](topics/07_homomorphic_tallying_of_star.md) | Applied cryptography / election verification | E-Vote-ID; FC VOTING workshop; ESORICS / EuroS&P / CCS; JETS | **Preliminary only — has NOT run the five-agent protocol.** One manual pass (2026-08-20); closest: Haines-Pattinson-Tiwari (VSTTE 2019) homomorphic Schulze via an encrypted pairwise matrix, Coq-verified — conceded, and it narrows the claim to the score-ballot consistency proof; Ordinos / Cortier-Gaudry-Yang / Kryvos cover tally-hiding for ranked and graded ballots but no score-then-runoff rule |
-| 8 | [When Do STAR and Instant Runoff Disagree? The Effects of Candidate Count and Equal Scores](topics/08_star_irv_disagreement.md) | Paired simulation, ballot conversion and unresolved outcomes | Social Choice and Welfare / Constitutional Political Economy | Exploratory, novelty review pending |
-| 9 | [Bloc STAR Picks from N + 1 Names: a structure theorem and monotonicity](topics/09_bloc_star_shortlist.md) | Axiomatic (multi-winner), short note | Social Choice and Welfare, multi-winner collection | Proved, novelty unconfirmed (one short search) |
+| Topic | What you could do first | Evidence so far |
+| --- | --- | --- |
+| 1 · [Would STAR have changed an election?](topics/01_would_star_have_changed_the_outcome.md) | Find which winners remain possible when rankings leave star scores unknown. | Case studies and a proposed comparison |
+| 2 · [Representation under STAR-PR](topics/02_starpr_justified_representation.md) | Test whether a large group with a common favorite gets a representative. | Proposed axiom tests |
+| 3 · [Smallest paradox examples](topics/03_minimal_paradox_instances.md) | Recount a counterexample and check every smaller case in a stated range. | Worked examples, minimum sizes open |
+| 4 · [Coalition strategy](topics/04_coalition_manipulability_gtc.md) | Reproduce published three-candidate comparisons before adding STAR. | Proposed simulation |
+| 5 · [Risk-limiting audits](topics/05_risk_limiting_audits_for_star.md) | Write the claims needed to confirm both finalists and the winner. | Audit design to evaluate |
+| 6 · [Worst-case distance to a winner](topics/06_metric_distortion_of_star.md) | Specify how distance becomes stars, then test a bound under that rule. | Proposed theory |
+| 7 · [Counting encrypted STAR ballots](topics/07_homomorphic_tallying_of_star.md) | List which totals are needed and which the public would see. | Preliminary design question |
+| 8 · [When do STAR and RCV-IRV disagree?](topics/08_star_irv_disagreement.md) | Change the field size or treatment of equal scores on the same simulated voters. | [Reproduced pilot results](reviews/star_irv_study_review.md) |
+| 9 · [Bloc STAR’s shortlist](topics/09_bloc_star_shortlist.md) | Follow the losing finalist into the next seat’s runoff. | Proof sketch and [executable checks](VERIFICATION.md#bloc-star) |
 
-Every topic page is a mini-prospectus: abstract, research question, methodology, related-work section with the closest prior work found, cautions and framing corrections, verified links to the supporting library assets, and an execution sketch.
+## Follow a question across topics
 
-**Topic 8** is a preliminary proposal. A local rerun matched the pilot JSON across all 196 settings. Independent replication and the novelty review remain open.
-A second pilot on December 22, 2026 settled every tie and added Approval-IRV and Split-IRV.
+- **How much does a ballot tell us?** [Topic 1](topics/01_would_star_have_changed_the_outcome.md) starts with ranks and tries multiple scores. [Topic 8](topics/08_star_irv_disagreement.md) works in the opposite direction. For a seven-candidate ballot, at least two candidates must share one of the six star scores. What happens when a ranked count needs their order?
+- **Could it happen, and how often?** [Topic 3](topics/03_minimal_paradox_instances.md) asks for one small example. [Topic 4](topics/04_coalition_manipulability_gtc.md) estimates frequencies under explicit models. [Topic 6](topics/06_metric_distortion_of_star.md) asks how bad the worst case can be.
+- **Who gets a seat?** [Topic 9](topics/09_bloc_star_shortlist.md) studies repeated STAR with unchanged scores. [Topic 2](topics/02_starpr_justified_representation.md) asks what changes when voters’ remaining influence depends on earlier seats.
+- **What would convince an observer?** [Topic 7](topics/07_homomorphic_tallying_of_star.md) concerns evidence about an electronic tally. [Topic 5](topics/05_risk_limiting_audits_for_star.md) asks whether a paper audit supports the reported outcome.
 
-**Topic 9** came out of the library’s open question about Bloc STAR monotonicity.
+## Try a worked example
 
-## How this slate was produced
+| If you want to… | Try this | Continue with |
+| --- | --- | --- |
+| See why a tie for first may need no tiebreak | [Fruit in the STAR Voting Lab](https://masiarek.github.io/star-secure-spec/phase1/play.html?scenario=fruit&report=text) | [Which two finalists must an audit confirm?](topics/05_risk_limiting_audits_for_star.md#methodology) |
+| Recover what a ranking leaves unknown | [Alaska’s rankings and star scores](https://masiarek.github.io/rcv-irv-library/clelland.html) | [Which conclusions survive several conversions?](topics/01_would_star_have_changed_the_outcome.md#methodology) |
+| Change the number of candidates | [Election Search](https://masiarek.github.io/election-search/candidate-count.html#chart) | [Why the denominator matters](topics/08_star_irv_disagreement.md#what-the-exploratory-data-already-show) |
+| Test how multiple seats change a result | [Bloc STAR’s two-seat example](topics/09_bloc_star_shortlist.md#results-in-hand) | [What changes when a group spends voting weight?](https://github.com/masiarek/star-voting-library/blob/master/03_STAR_PR/01_Learn/STAR_PR/allocated_score.md) |
 
-A 12-agent workflow (2026-07-24, ~933k tokens, 209 tool calls) over the star-voting-library checkout:
+## Take any of these
 
-1. **Scout** — inventoried the library's research-grade assets (engines, cross-check harnesses, real-ballot conversions, frozen BetterVoting exports, paradox registries). Result: [artifacts/scout_assets.md](artifacts/scout_assets.md).
-2. **Five ideation agents** — one per disciplinary lens (axiomatic theory, real-ballot empirics, simulation/strategy, multi-winner proportionality, implementation/verification), each proposing 2–4 topics with an honest statement of the literature gap.
-3. **Judge** — deduplicated and merged 15+ candidates into the five strongest, balancing lenses and requiring at least one topic centrally about Bloc STAR / STAR-PR.
-4. **Five adversarial novelty checkers** — one per selected topic, each searching arXiv / Google Scholar / Semantic Scholar for prior work with instructions to refute novelty, not confirm it. All five topics survived; their framing corrections are preserved on each topic page.
+You are welcome to pick a question, run your own study and publish it under your own name without asking or crediting this repository. Cite the studies, data and software you use.
 
-**Topic 6 did not come from that workflow.** It surfaced while writing the library's [distortion](https://github.com/masiarek/star-voting-library/blob/master/07_Concepts/topics/distortion.md) teaching page on 2026-07-25: mapping every method in the library onto the metric-distortion scoreboard turned up bounds for Copeland, Ranked Pairs, STV, Plurality, Borda and approval — and nothing at all for STAR, because STAR is neither ordinal (so the >= 3 lower bound does not bind it) nor idealized-cardinal (so distortion 1 is not free). The library page says so in print; topic 6 is that gap written up as a prospectus. It began with only a targeted literature search; on 2026-07-26 it passed the **five-agent adversarial protocol** as well (its status line records the run and the residual caveats).
-
-The raw structured output of the whole run (slate + verdicts + scout inventory) is in [artifacts/workflow_result.json](artifacts/workflow_result.json); the exact orchestration scripts are [artifacts/ideation_workflow.js](artifacts/ideation_workflow.js) and [artifacts/drafting_workflow.js](artifacts/drafting_workflow.js).
+The repository is under the [MIT licence](LICENSE). For this repository’s own material the owner waives the notice requirement. Linked projects keep their own licences.
 
 ## Relationship to star-voting-library
 
-[star-voting-library](https://github.com/masiarek/star-voting-library) (public site: [masiarek.github.io/star-voting-library](https://masiarek.github.io/star-voting-library/)) is the reproducibility engine behind every topic on the slate: the Larry Hastings STAR engine fork, the pref_voting and abcvoting cross-check harnesses, the BetterVoting differential-test pipeline with frozen API exports, the PrefLib/Burlington/Alaska real-ballot conversions, and the paradox-tagged YAML case registry. A paper can ship the relevant slice of the library as its machine-checkable artifact, or use other tools.
+The [STAR Voting Library](https://masiarek.github.io/star-voting-library/) has beginner explanations, worked cases, tabulators and simulations. Each proposal links to the relevant [source files](https://github.com/masiarek/star-voting-library). Use the [verification notes](VERIFICATION.md) for fixed versions of the pilots. Live examples can change.
+
+## How the topics were checked
+
+The July 24, 2026 search covered topics 1–5. Topic 6 had a separate follow-up search on July 26. Topic 7 had a preliminary pass in August. Topics 8 and 9 are December proposals with exploratory work. **Originality is open for all nine.** Record new searches and check the closest paper’s actual definitions before claiming a gap.
+
+## How this slate was produced
+
+AI assistants helped draft and challenge the proposals. The original workflow inventoried Library assets, generated questions, selected five and assigned a separate critic to each of those five. The [inventory](artifacts/scout_assets.md), [recorded output](artifacts/workflow_result.json), [ideation script](artifacts/ideation_workflow.js) and [drafting script](artifacts/drafting_workflow.js) preserve that historical process. Their counts, paths and novelty judgments describe the original search. See [the earlier notes](https://github.com/masiarek/star-voting-research-topics/tree/9919160115b376b0d06485aa1ec362e081477f39) for the original wording.
 
 ## Status
 
-Public working notes. Topics are proposals, and nothing here has been peer reviewed. Several pages were drafted with AI assistants, so check every claim and citation before relying on it. Verdicts reflect the literature as of 2026-07-24 for topics 1–5 (others are actively working near topic 1, see its cautions section), 2026-07-26 for topic 6 (five-agent protocol passed), and 2026-08-20 for topic 7 (**preliminary check only** — one manual pass, protocol not run).
+[What was rerun and what remains open](VERIFICATION.md) distinguishes arithmetic checks, local reruns, mathematical arguments and independent replication.
