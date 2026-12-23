@@ -1,83 +1,79 @@
 # How to publish on STAR Voting without an institution
 
-Suggestions for a first paper by an unaffiliated author, written December 22, 2026. The example is [topic 8, STAR against instant runoff](topics/08_star_irv_disagreement.md), with *Social Choice and Welfare* as the target journal. Most of it carries over to the other topics.
+[Browse nine research questions](README.md#the-slate) · [Read the pilot review](reviews/star_irv_study_review.md) · [Repeat the experiments](VERIFICATION.md)
+
+A useful first paper answers one question a skeptical reader can check. For [STAR Voting](https://masiarek.github.io/star-voting-library/01_STAR/01_Learn/STAR_start_here.html), voters give each candidate 0 to 5 stars and the two highest totals face an automatic runoff. [RCV-IRV](https://masiarek.github.io/star-voting-library/06_Other/RCV_IRV/concepts/RCV-IRV-confusing-name.html) uses rankings and transfers ballots as candidates leave the count. The difference matters even when the same people vote. A ranking records who comes first. A score can also distinguish a narrow gap from a wide one, but two candidates may receive the same score.
 
 ## Do you need a mentor?
 
-**No rule we found asks for one.** The [submission guidelines](https://link.springer.com/journal/355/submission-guidelines) provide for unaffiliated authors, using city and country in place of an institution. The editorial board lists an independent researcher.
+The [Social Choice and Welfare submission guidelines](https://link.springer.com/journal/355/submission-guidelines) accommodate unaffiliated authors using city and country. A critical reader can still make a substantial difference.
 
-The real hurdle is a quick rejection. The [journal](https://link.springer.com/journal/355) reports a median of 16 days to a first decision, which suggests that many papers are declined without review. A paper has to show in its first page what question it answers and why the answer was not already known.
-
-**What helps most is one critical expert reader before you submit.** A co-author is a bonus, not a requirement.
-
-1. Write one page: the question, one table, one surprise, and what you are unsure about.
-2. Send it to one person at a time. Start with authors of the closest papers, listed on each topic page.
-3. Ask one narrow question, such as “Is this comparison already in the literature?” That is easier to answer than “Will you mentor me?”
-4. Pick someone who might disagree with you. Fix what they find, then ask the next person.
-5. Listen in at the [COMSOC seminar](https://www.comsocseminar.org/) to learn what this community asks about.
+1. Prepare one page with your question, one worked example, the closest paper, a link to runnable code and the point you are least sure about.
+2. Look for relevant authors in the linked papers or the [COMSOC seminar](https://www.comsocseminar.org/). Choose someone whose methods can expose a weakness in yours.
+3. Ask a specific question. For example, “Do these two ways of counting tied ranks isolate the effect I claim, or does the counting rule also change?”
+4. If someone wants to collaborate, agree on contributions, authorship and responsibility for checking the work. A brief comment can be acknowledged with permission.
 
 ## Which paper first?
 
-| Paper | Why choose it | Main risk |
+| If you enjoy… | Start with | First deliverable |
 | --- | --- | --- |
-| [Topic 9, Bloc STAR picks from N + 1 names](topics/09_bloc_star_shortlist.md) | The smallest and most certain result. It is proved, it is only about STAR, and an open collection on multi-winner elections fits it. | A referee may call the proof immediate. The general family of rules has to carry the paper. |
-| [Topic 8, STAR against instant runoff](topics/08_star_irv_disagreement.md) | The broader question, with pilot data and working code. | Simulations alone may not be enough for a journal that emphasizes theory. |
-| [Topic 1, would STAR have changed real outcomes?](topics/01_would_star_have_changed_the_outcome.md) | Real ballots, so nobody can ask why the voters are random. | Ranked ballots do not contain stars. The answer is a range, not a number. |
-
-**Suggestion.** Write topic 9 first as a short note. It teaches the whole process on something small. Then use real ballots from topic 1 to answer the hardest objection to topic 8.
+| Proofs | [9 · Bloc STAR’s shortlist](topics/09_bloc_star_shortlist.md) | A short proof, a counterexample to an overbroad extension if one exists, and a search for earlier versions of the result |
+| Simulation | [8 · Winner agreement](topics/08_star_irv_disagreement.md) | A paired comparison with one field-size contrast and a preselected treatment of ties |
+| Empirical data | [1 · Rank-to-score reconstruction](topics/01_would_star_have_changed_the_outcome.md) | A table showing which conclusions survive alternative conversions of one ranked election |
 
 ## An angle for topic 8
 
-“More candidates, more disagreement” is what a referee will expect. The stronger claim is that a measured disagreement rate mixes three things:
+**How often does changing the order within equal star scores change the ranked winner while leaving STAR unchanged?** Compare the same voters and candidates before and after shuffling. Report the fraction of individual winners that switch alongside the net change in agreement. The [seven-candidate example](reviews/star_irv_study_review.md#three-checks-to-try) shows why the answers can be very different.
 
-1. **A real difference** on the same preferences. It grows with the number of candidates.
-2. **An order the analyst invented** for candidates with equal stars. With 101 voters, random scores and three candidates, the rate is 22.5% with an invented order and 8.9% when instant runoff accepts equal ranks as approvals. More than half came from the invented order.
-3. **Selection** from throwing out tied elections. With 5 voters and six candidates, the rate is 0.4% among the elections that survive and 24.6% among all of them.
+### From pilot to paper
 
-Parts 2 and 3 can hide or inflate part 1. The paper then says how to measure disagreement properly, which is useful to people who do not care about STAR. The numbers are in [What if every tie is settled?](https://masiarek.github.io/election-search/candidate-count.html#what-if-every-tie-is-settled)
+1. **Reproduce an existing table.** Start with the [published counts](VERIFICATION.md#check-the-published-numbers). Save a small synthetic election and recount it by hand. The [example below](#tools) takes nine ballots.
+2. **Find the closest work.** Keep a dated table of sources, voting rules, candidate counts, types of ties and outcomes. [Delemazure and Peters](https://arxiv.org/abs/2404.11407) study how to count equal rankings. A replication or sensitivity study can be useful even when a related result exists.
+3. **Specify the new test in advance.** Choose the primary comparison, voter model, score cutoffs, tie policy, uncertainty calculation and stopping rule. Publish a dated protocol before generating new results. Keep the exploratory pilots separate.
+4. **Run matched elections.** Retain voters and existing candidates as the field grows. Give each trial a reproducible identifier. When measuring uncertainty, keep its field sizes and ranking shuffles together. Ask a collaborator to implement the written rules independently and compare individual winners.
+5. **Write around one figure.** Introduce the question and prior work, define the ballots and rules, show an example of agreement and one of disagreement, then report the main comparison, robustness checks and limits. End with exact code and data revisions and instructions for regenerating the figure.
 
 ## Questions a referee will ask
 
-| Question | How to be ready |
+| Question | Evidence to provide |
 | --- | --- |
-| Why random voters? | Lead with voters on a map or models fitted to real data. Keep uniform random scores as a stress test. |
-| Why are your rates so much higher than in real elections? | [Calia and co-authors](https://sites.temple.edu/sivek/files/2023/10/DocRanPrefElections.pdf) found instant runoff matched the Condorcet winner in 98.4% of real single-seat political elections. Explain the gap before the referee finds it. |
-| How do you settle ties? | Report both denominators and at least two tie rules. Settling by lot is an assumption too. |
-| How do voters turn feelings into stars? | Compare a fixed scale with voters who stretch their scores from 0 to 5. In small fields it matters, see the [pilot review](reviews/star_irv_study_review.md). |
-| What is new after Delemazure and Peters? | They [generalize instant runoff to equal ranks](https://arxiv.org/abs/2404.11407). The new part would be the comparison with a score rule and the split into three parts. |
-| What can you prove? | State the propositions first and let the simulations show their size. Example: with independent, identically distributed preferences, shuffling equal scores cannot change the expected agreement rate. |
-| So which method is better? | Disagreement does not answer that. Say so early. |
+| Why these voters? | Explain the [four models](https://masiarek.github.io/star-voting-library/06_Other/simulations/winner_agreement/index.html#voters-and-candidates). Use clustered voters for a substantive example and independent draws as a control. |
+| What does 98.4% in the literature measure? | [Calia and colleagues, section 2.3](https://sites.temple.edu/sivek/files/2023/10/DocRanPrefElections.pdf#page=4) compare RCV-IRV with the candidate who beats every rival head to head, conditioning on such a candidate existing. Their table has no STAR column. |
+| Who breaks a tie? | Distinguish equal scores on one ballot, a tie in total stars for a finalist spot, and a tie for elimination. Document the [two STAR implementations](reviews/star_irv_study_review.md#when-the-star-implementation-matters). |
+| Which elections enter the denominator? | Show jointly decided trials, observed disagreements and all simulated trials. Show the effect of settling the remaining ties [separately](topics/08_star_irv_disagreement.md#second-pilot). |
+| Can you infer private preferences from a score? | Define which preferences the simulator knows and what each ballot records. A tied score does not reveal the voter’s strict order. |
+| Does disagreement show which winner voters prefer? | Winner identity alone cannot answer this. State any additional measure and its assumptions. [Topic 6](topics/06_metric_distortion_of_star.md) addresses a worst-case question. |
 
 ## Staying focused on STAR
 
-- One paper, one question, with STAR as the subject. If a section would still make sense with STAR deleted, move it out.
-- Leave Approval, Ranked Robin, Schulze and strategy for other papers.
-- Put every new idea in this repository as a topic, then go back to the paper.
-- Topic 9 is the tightest choice, because it is only about Bloc STAR.
+For the first paper, keep one main comparison. A change to the way equal rankings count also changes the rule. A comparison of mean satisfaction needs a model of utility. A study of [strategic voting](topics/04_coalition_manipulability_gtc.md) needs a model of what voters know and what they might do. Treat each as a separate question unless the main result depends on it.
 
 ## Before submitting
 
-- Abstract of 150 to 250 words. LaTeX is preferred and Word is accepted.
-- A data availability statement and a competing-interest statement. Declare volunteer or advocacy work for STAR.
-- Document any use of a language model beyond copy editing. A language model cannot be an author.
-- Two open collections may fit: [Social Choice Engineering](https://link.springer.com/collections/gddhheaiji) and [Participatory Budgeting and Multi-Winner Elections](https://link.springer.com/collections/agiaahecgf).
-- Posting early is fine with the publisher. [Springer’s policies](https://link.springer.com/brands/springer/journal-policies) say a preprint is not prior publication. Mention it when you submit.
-- arXiv may ask a first-time author for an [endorsement](https://blog.arxiv.org/2026/01/21/attention-authors-updated-endorsement-policy/) from an established author in the field. Ask someone who has read the paper.
-- Not confirmed: whether review is single or double blind, and whether there is a length limit. Check both.
+- Recheck the [journal’s current instructions](https://link.springer.com/journal/355/submission-guidelines) for scope, review format and length. For *Social Choice and Welfare*, prepare a 150–250 word abstract, a data availability statement for original research and a competing-interest statement. Describe relevant volunteer work. The journal prefers LaTeX and accepts Word.
+- List people who meet the journal’s authorship requirements. AI assistants cannot be authors. Document substantive use in Methods or an appropriate equivalent section and have human authors verify all claims, citations and code.
+- Check whether [Social Choice Engineering](https://link.springer.com/collections/gddhheaiji) or [Participatory Budgeting and Multi-Winner Elections](https://link.springer.com/collections/agiaahecgf) is accepting relevant submissions. A journal’s median time to first decision cannot tell you its rejection rate.
+- Check [Springer’s preprint policy](https://link.springer.com/brands/springer/journal-policies) and disclose any preprint when submitting. Check [arXiv’s endorsement policy](https://blog.arxiv.org/2026/01/21/attention-authors-updated-endorsement-policy/) before planning a first upload.
 
 ## Tools
 
-[pref_voting](https://pref-voting.readthedocs.io/en/stable/profiles.html) is a good second implementation. Use `GradeProfile` with grades 0 to 5 for STAR. Its `to_ranking_profile()` keeps equal scores equal, which `approval_irv` and `split_irv` accept. `Profile` holds strict rankings only.
+This example was checked with [pref_voting](https://pref-voting.readthedocs.io/en/stable/profiles.html) 1.18.1. Run it in a Python environment with that version installed. The ballots have distinct scores, so Approval-IRV counts one top remaining choice per voter here.
 
 ```python
 from pref_voting.grade_profiles import GradeProfile
 from pref_voting.grade_methods import star
 from pref_voting.iterative_methods import approval_irv
 
-ballots = [{0:5,1:3,2:0}]*4 + [{0:0,1:3,2:5}]*3 + [{0:3,1:5,2:0}, {0:0,1:5,2:3}]
-p = GradeProfile(ballots, [0,1,2,3,4,5], cmap={0:"Avi",1:"Brook",2:"Cole"})
-star(p)                              # [1]  Brook
-approval_irv(p.to_ranking_profile()) # [0]  Avi
+ballots = (
+    [{0: 5, 1: 3, 2: 0}] * 4
+    + [{0: 0, 1: 3, 2: 5}] * 3
+    + [{0: 3, 1: 5, 2: 0}, {0: 0, 1: 5, 2: 3}]
+)
+p = GradeProfile(ballots, list(range(6)), cmap={0: "Avi", 1: "Brook", 2: "Cole"})
+assert star(p) == [1]
+assert approval_irv(p.to_ranking_profile()) == [0]
 ```
 
-**Watch for tied runoffs.** In version 1.18.1 `star` returns both finalists when the runoff ties. Apply STAR’s own tiebreak before comparing winners.
+Brook scores 31 stars, Avi 23 and Cole 18. Brook wins the STAR runoff 5–4 against Avi. The ranked count starts with Avi 4, Cole 3 and Brook 2. Brook leaves first and one ballot transfers to each rival, giving Avi a 5–4 win.
+
+**Check tied cases separately.** Version 1.18.1 returns both finalists on a tied STAR runoff even if their total stars differ. For example, scores (5, 0) and (2, 3) give a 1–1 runoff with star totals 7–3. Decide how to compare multiple returned winners with a rule that resolves ties before reporting agreement.
